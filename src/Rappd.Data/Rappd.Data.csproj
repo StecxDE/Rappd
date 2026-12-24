@@ -14,6 +14,7 @@
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
 		<Description>The Data part of the Rappd Framework helps with the implementation and handling of data classes.</Description>
+		<PackageReadmeFile>Data.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;data</PackageTags>
 		<RepositoryType>git</RepositoryType>
@@ -25,6 +26,10 @@
 
 	<ItemGroup>
 		<None Include="..\..\assets\Logo_128x128.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\docs\Data.md">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>

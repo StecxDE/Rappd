@@ -14,6 +14,7 @@
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
 		<Description>The CQRS part of the Rappd Framework is a fast and simple feature used to implement Commands and Queries in your application.</Description>
+		<PackageReadmeFile>CQRS.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;cqrs</PackageTags>
 		<RepositoryType>git</RepositoryType>
@@ -25,6 +26,10 @@
 
 	<ItemGroup>
 		<None Include="..\..\assets\Logo_128x128.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\docs\CQRS.md">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
