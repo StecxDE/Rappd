@@ -14,6 +14,7 @@
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
 		<Description>The Api part of the Rappd Framework is a fast and simple feature used to implement rest apis.</Description>
+		<PackageReadmeFile>Api.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;api;rest</PackageTags>
 		<RepositoryType>git</RepositoryType>
@@ -25,6 +26,10 @@
 
 	<ItemGroup>
 		<None Include="..\..\assets\Logo_128x128.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\docs\Api.md">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
