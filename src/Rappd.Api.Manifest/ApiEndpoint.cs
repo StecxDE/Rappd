@@ -27,7 +27,7 @@ public sealed class ApiEndpointMetadata<T>(T value) : IApiEndpointMetadata
         => $"{typeof(ApiEndpointMetadata<T>).Name}[{typeof(T).Name}]({Value})" ?? "";
 }
 
-public sealed partial class ApiEndpoint(HttpMethod method, string path)
+public partial class ApiEndpoint(HttpMethod method, string path)
 {
     public HttpMethod Method { get; } = method;
     public string Path { get; } = path;
@@ -55,10 +55,14 @@ public sealed partial class ApiEndpoint(HttpMethod method, string path)
         return this;
     }
 
-    public string Construct((string name, object value)[] queryParameters, params object[] parameters)
+    public string Construct(IDictionary<string, string?> queryParameters, params object[] parameters)
     {
         var uri = Construct(parameters);
-        return $"{uri}?{string.Join("&", queryParameters.Where(qp => QueryParameters.Contains(qp.name)).Select(qp => $"{qp.name}={qp.value}"))}";
+        var values = new List<string>();
+        foreach (var name in QueryParameters)
+            if (queryParameters.TryGetValue(name, out var value))
+                values.Add($"{name}={value}");
+        return $"{uri}?{string.Join("&", values)}";
     }
     public string Construct(params object[] parameters)
     {

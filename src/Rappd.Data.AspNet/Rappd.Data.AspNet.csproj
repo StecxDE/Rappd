@@ -20,7 +20,7 @@
 		<RepositoryUrl>https://github.com/StecxDE/Rappd</RepositoryUrl>
 		<PackageProjectUrl>https://stecx.de/Rappd</PackageProjectUrl>
 		<PackageIcon>Logo_128x128.png</PackageIcon>
-		<Copyright>Copyright © Zeitler Andreas 2023</Copyright>
+		<Copyright>Copyright © Stecx 2023</Copyright>
 	</PropertyGroup>
 
 	<ItemGroup>
