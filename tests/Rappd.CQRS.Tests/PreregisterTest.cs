@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
-using Rappd.CQRS.Tests.Classes;
+﻿using Rappd.CQRS.Tests.Classes;
 using System;
 using System.Collections.Generic;
 using System.Linq;

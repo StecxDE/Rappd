@@ -1,6 +1,6 @@
 ﻿namespace Rappd.Api.Manifest;
 
-public sealed class ApiScope(string name, string value)
+public class ApiScope(string name, string value)
 {
     public string Name { get; } = name;
     public string Value { get; } = value;

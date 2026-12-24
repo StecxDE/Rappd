@@ -21,12 +21,8 @@ await new LightApi<Manifest>(
     // Define the HTTP endpoints
     , map: static (config, route) => route.Map(
         "/weather".Get(async () =>
-        {
-            var response = await Requests.GetWeatherQuery.SendAsync();
-            if (!response.IsSuccess)
-                return Results.InternalServerError();
-            return Results.Ok(response.Result);
-        }).WithMetadata(new ApiEndpointMetadata<ApiScope>(Manifest.Scopes.Read)),
+            (await Requests.GetWeatherQuery.SendAsync()).ToResult(Results.InternalServerError())
+        ).WithMetadata(new ApiEndpointMetadata<ApiScope>(Manifest.Scopes.Read)),
         "/request".Get(async ([FromQuery(Name = "type")]string type) => 
             type switch
             {
