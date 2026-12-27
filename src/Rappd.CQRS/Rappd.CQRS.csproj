@@ -13,7 +13,7 @@
 		<Authors>ZeiTee</Authors>
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
-		<Description>The CQRS part of the Rappd Framework is a fast and simple feature used to implement Commands and Queries in your application.</Description>
+		<Description>Provides command and query abstractions, handlers, responses and results for implementing CQRS.</Description>
 		<PackageReadmeFile>CQRS.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;cqrs</PackageTags>

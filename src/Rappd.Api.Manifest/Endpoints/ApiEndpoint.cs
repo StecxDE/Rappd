@@ -7,10 +7,11 @@ namespace Rappd.Api.Manifest;
 
 public interface IApiEndpointMetadata
 {
-
+    public string DisplayValue { get; }
 }
 public sealed class ApiEndpointMetadata<T>(T value) : IApiEndpointMetadata
 {
+    public string DisplayValue { get; } = $"{typeof(ApiEndpointMetadata<T>).Name}[{typeof(T).Name}]({value})";
     public T Value { get; } = value;
 
     public override int GetHashCode()
@@ -24,7 +25,7 @@ public sealed class ApiEndpointMetadata<T>(T value) : IApiEndpointMetadata
         return Value?.Equals(metadata.Value) ?? false;
     }
     public override string ToString()
-        => $"{typeof(ApiEndpointMetadata<T>).Name}[{typeof(T).Name}]({Value})" ?? "";
+        => DisplayValue;
 }
 
 public partial class ApiEndpoint(HttpMethod method, string path)

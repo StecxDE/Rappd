@@ -13,7 +13,7 @@
 		<Authors>ZeiTee</Authors>
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
-		<Description>The Api part of the Rappd Framework is a fast and simple feature used to implement rest apis.</Description>
+		<Description>Provides lightweight HTTP endpoint mapping helpers for building REST APIs.</Description>
 		<PackageReadmeFile>Api.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;api;rest</PackageTags>
@@ -44,6 +44,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\Rappd.Api.Authorization\Rappd.Api.Authorization.csproj" />
+	  <ProjectReference Include="..\Rappd.Api.Cache\Rappd.Api.Cache.csproj" />
 	  <ProjectReference Include="..\Rappd.Api.Manifest\Rappd.Api.Manifest.csproj" />
 	  <ProjectReference Include="..\Rappd.CQRS.AspNet\Rappd.CQRS.AspNet.csproj" />
 	  <ProjectReference Include="..\Rappd.Data.AspNet\Rappd.Data.AspNet.csproj" />

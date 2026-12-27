@@ -1,14 +1,13 @@
 ﻿using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection;
+using Rappd.CQRS;
 using System.Reflection;
 
-namespace Rappd.CQRS;
+namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
 /// Extension methods for configuring CQRS in an application.
 /// </summary>
-public static class ApplicationBuilderExtensions
+public static class _Extensions
 {
     /// <summary>
     /// Configures CQRS for the given application.
@@ -34,13 +33,17 @@ public static class ApplicationBuilderExtensions
     public static IApplicationBuilder ConfigureCqrs(this IApplicationBuilder app, params Assembly[] assemblies)
     {
         CqrsProvider.Configure(assemblies, t => ActivatorUtilities.CreateInstance(app.ApplicationServices, t));
-        return app.Use((next) =>
+        return app.Use((next) => async (ctx) =>
         {
-            return async (ctx) => {
-                CqrsProvider.SetTemporaryActivator(t => ActivatorUtilities.CreateInstance(ctx.RequestServices, t));
+            CqrsProvider.SetTemporaryActivator(t => ActivatorUtilities.CreateInstance(ctx.RequestServices, t));
+            try
+            {
                 await next(ctx);
+            }
+            finally
+            {
                 CqrsProvider.UnsetTemporaryActivator();
-            };
+            }
         });
     }
 }
