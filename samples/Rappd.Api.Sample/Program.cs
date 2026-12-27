@@ -1,15 +1,12 @@
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Rappd.Api;
 using Rappd.Api.Authorization;
-using Rappd.Api.Manifest;
 using Rappd.Api.Sample;
 using Rappd.Api.Sample.Abstractions;
 using Rappd.Api.Sample.Setup;
 using Rappd.CQRS;
 using Rappd.Data;
-using System.Security.Claims;
 using Requests = Rappd.Api.Sample.Requests;
 
 [assembly: ImplementsFrom<Program>]

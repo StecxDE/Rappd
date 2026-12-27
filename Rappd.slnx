@@ -1,0 +1,87 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="arm64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Additional Files/">
+    <File Path="LICENSE.txt" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Additional Files/assets/">
+    <File Path="assets/Logo.ico" />
+    <File Path="assets/Logo.svg" />
+    <File Path="assets/LogoWithText.png" />
+    <File Path="assets/LogoWithText.svg" />
+    <File Path="assets/Logo_128x128.png" />
+    <File Path="assets/Logo_16x16.png" />
+    <File Path="assets/Logo_254x254.png" />
+    <File Path="assets/Logo_32x32.png" />
+    <File Path="assets/Logo_48x48.png" />
+    <File Path="assets/Logo_64x64.png" />
+  </Folder>
+  <Folder Name="/Additional Files/build/">
+    <File Path="build/azure-pipelines.yml" />
+  </Folder>
+  <Folder Name="/Additional Files/build/Rappd.Api/">
+    <File Path="build/Rappd.Api/azure-pipelines.yml" />
+  </Folder>
+  <Folder Name="/Additional Files/build/Rappd.Blazor/">
+    <File Path="build/Rappd.Blazor/azure-pipelines.yml" />
+  </Folder>
+  <Folder Name="/Additional Files/build/Rappd.CQRS/">
+    <File Path="build/Rappd.CQRS/azure-pipelines.yml" />
+  </Folder>
+  <Folder Name="/Additional Files/build/Rappd.Data/">
+    <File Path="build/Rappd.Data/azure-pipelines.yml" />
+  </Folder>
+  <Folder Name="/Additional Files/build/Rappd.VisualStudio/">
+    <File Path="build/Rappd.VisualStudio/azure-pipelines.yml" />
+  </Folder>
+  <Folder Name="/Additional Files/docs/">
+    <File Path="docs/Api.md" />
+    <File Path="docs/Blazor.md" />
+    <File Path="docs/CQRS.md" />
+    <File Path="docs/Data.md" />
+    <File Path="docs/VisualStudio.md" />
+  </Folder>
+  <Folder Name="/Api/">
+    <Project Path="src/Rappd.Api.Authorization/Rappd.Api.Authorization.csproj" Id="587857bb-4e39-407c-b75c-22531e698f9e" />
+    <Project Path="samples/Rappd.Api.Sample/Rappd.Api.Sample.csproj" />
+    <Project Path="src/Rappd.Api.Manifest/Rappd.Api.Manifest.csproj" />
+    <Project Path="src/Rappd.Api/Rappd.Api.csproj" />
+  </Folder>
+  <Folder Name="/Blazor/">
+    <Project Path="src/Rappd.Blazor.Cookies.Server/Rappd.Blazor.Cookies.Server.csproj" />
+    <Project Path="src/Rappd.Blazor.Cookies/Rappd.Blazor.Cookies.csproj" />
+  </Folder>
+  <Folder Name="/CQRS/">
+    <Project Path="samples/Rappd.CQRS.AspNet.Sample/Rappd.CQRS.AspNet.Sample.csproj" />
+    <Project Path="samples/Rappd.CQRS.Sample/Rappd.CQRS.Sample.csproj" />
+    <Project Path="src/Rappd.CQRS.AspNet/Rappd.CQRS.AspNet.csproj" />
+    <Project Path="src/Rappd.CQRS/Rappd.CQRS.csproj" />
+    <Project Path="templates/Rappd.CQRS.Templates/Rappd.CQRS.Templates.csproj" Id="e62e1c58-be65-4494-a185-cfd8b0f4f2d5">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+    <Project Path="tests/Rappd.CQRS.AspNet.Tests/Rappd.CQRS.AspNet.Tests.csproj" />
+    <Project Path="tests/Rappd.CQRS.Tests/Rappd.CQRS.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Data/">
+    <Project Path="samples/Rappd.Data.AspNet.Sample/Rappd.Data.AspNet.Sample.csproj" />
+    <Project Path="samples/Rappd.Data.Bson.Sample/Rappd.Data.Bson.Sample.csproj" />
+    <Project Path="samples/Rappd.Data.Sample/Rappd.Data.Sample.csproj" />
+    <Project Path="src/Rappd.Data.AspNet/Rappd.Data.AspNet.csproj" />
+    <Project Path="src/Rappd.Data.Bson/Rappd.Data.Bson.csproj" />
+    <Project Path="src/Rappd.Data.Generators/Rappd.Data.Generators.csproj" />
+    <Project Path="src/Rappd.Data.Shared/Rappd.Data.Shared.csproj" />
+    <Project Path="src/Rappd.Data/Rappd.Data.csproj" />
+    <Project Path="tests/Rappd.Data.AspNet.Tests/Rappd.Data.AspNet.Tests.csproj" />
+    <Project Path="tests/Rappd.Data.Generators.Tests/Rappd.Data.Generators.Tests.csproj" />
+    <Project Path="tests/Rappd.Data.Tests/Rappd.Data.Tests.csproj" />
+  </Folder>
+  <Project Path="src/Rappd.VisualStudio/Rappd.VisualStudio.csproj" Id="db42b476-c14a-4ff0-939c-1f694137a2fd">
+    <Platform Solution="*|arm64" Project="arm64" />
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+</Solution>

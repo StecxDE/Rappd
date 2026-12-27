@@ -1,9 +1,4 @@
-﻿using Rappd.Blazor.Cookies.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Rappd.Blazor.Cookies;
+﻿namespace Rappd.Blazor.Cookies;
 
 public interface ICookieService
 {
