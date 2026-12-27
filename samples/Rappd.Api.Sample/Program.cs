@@ -17,6 +17,8 @@ await new LightApi<Manifest>(
     
         .AddInterfaceHandling()
 
+        .AddSingleton(TimeProvider.System)
+
         .AddAuthentication(AuthenticationHandler.SchemeName)
             .AddScheme<AuthenticationSchemeOptions, AuthenticationHandler>(AuthenticationHandler.SchemeName, _ => { })
         .Services

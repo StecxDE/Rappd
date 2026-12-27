@@ -46,8 +46,9 @@
     <File Path="docs/VisualStudio.md" />
   </Folder>
   <Folder Name="/Api/">
-    <Project Path="src/Rappd.Api.Authorization/Rappd.Api.Authorization.csproj" Id="587857bb-4e39-407c-b75c-22531e698f9e" />
+    <Project Path="src/Rappd.Api.Cache/Rappd.Api.Cache.csproj" Id="e62862ab-a366-446f-82c5-7c5c020d1497" />
     <Project Path="samples/Rappd.Api.Sample/Rappd.Api.Sample.csproj" />
+    <Project Path="src/Rappd.Api.Authorization/Rappd.Api.Authorization.csproj" Id="587857bb-4e39-407c-b75c-22531e698f9e" />
     <Project Path="src/Rappd.Api.Manifest/Rappd.Api.Manifest.csproj" />
     <Project Path="src/Rappd.Api/Rappd.Api.csproj" />
   </Folder>
@@ -68,6 +69,10 @@
     <Project Path="tests/Rappd.CQRS.Tests/Rappd.CQRS.Tests.csproj" />
   </Folder>
   <Folder Name="/Data/">
+    <Project Path="src/Rappd.Data.Query.MongoDB/Rappd.Data.Query.MongoDB.csproj" Id="e6a3bd28-deb1-4a04-b6ee-60eef06e6034" />
+    <Project Path="src/Rappd.Data.Query.Mvvm/Rappd.Data.Query.Mvvm.csproj" Id="4f43b244-c75a-4113-b1a1-e54aa6b05ab2" />
+    <Project Path="src/Rappd.Data.Query.Sql/Rappd.Data.Query.Sql.csproj" Id="483c3a4e-0287-418d-b7b3-053ceb935dd5" />
+    <Project Path="src/Rappd.Data.Query/Rappd.Data.Query.csproj" Id="407fd7b5-d78f-4239-b383-fd14d9b3bc61" />
     <Project Path="samples/Rappd.Data.AspNet.Sample/Rappd.Data.AspNet.Sample.csproj" />
     <Project Path="samples/Rappd.Data.Bson.Sample/Rappd.Data.Bson.Sample.csproj" />
     <Project Path="samples/Rappd.Data.Sample/Rappd.Data.Sample.csproj" />
