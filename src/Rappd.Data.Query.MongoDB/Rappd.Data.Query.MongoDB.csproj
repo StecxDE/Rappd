@@ -13,7 +13,7 @@
 		<Authors>ZeiTee</Authors>
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
-		<Description>The Data part of the Rappd Framework helps with the implementation and handling of data classes.</Description>
+		<Description>Provides MongoDB filter translation and aggregate pagination for Rappd.Data.Query.</Description>
 		<PackageReadmeFile>Data.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;data</PackageTags>

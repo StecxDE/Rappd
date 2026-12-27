@@ -13,7 +13,7 @@
 		<Authors>ZeiTee</Authors>
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
-		<Description>The Blazor part of the Rappd Framework.</Description>
+		<Description>Part of Rappd's reusable Blazor functionality; provides browser-side cookie access through JavaScript interop.</Description>
 		<PackageReadmeFile>Blazor.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;aspnet;blazor</PackageTags>

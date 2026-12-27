@@ -37,25 +37,22 @@ PM> Install-Package Rappd.CQRS
 
 ### Usage
 
-1.  Define a Query/Command
+1.  Define a Query and its handler
 
 ```csharp
 public record TestQuery : Query<TestQuery, int>;
-```
 
-2.  Define a Handler for your Query/Command
-
-```csharp
 public record TestQueryHandler : TestQuery.Handler
 {
     public override Task<Result<int>> HandleAsync(CancellationToken cancellationToken)
-        => Task.FromResult(1);
+        => Task.FromResult<Result<int>>(1);
 }
 ```
 
-3.  Send your Query/Command and get your response
+2.  Configure handler discovery in an ASP.NET application and send the query
 
 ```csharp
+app.ConfigureCqrs(typeof(Program));
 var response = await TestQuery.SendAsync();
 ```
 
@@ -63,20 +60,25 @@ var response = await TestQuery.SendAsync();
 
 ## Data
 
-The Data part of the Rappd Framework helps with the implementation and handling of data classes.
+The Data part of the Rappd Framework helps with interface-based data models, JSON conversion, and filtering and pagination for query APIs.
 
 ### Installation
 
 Add the respective package to your project:
 
-AspNet (DI support)
+ASP.NET JSON support
 ```bash
 PM> Install-Package Rappd.Data.AspNet
 ```
 
-Direct
+Direct JSON support
 ```bash
 PM> Install-Package Rappd.Data
+```
+
+Query contracts, filters and pagination
+```bash
+PM> Install-Package Rappd.Data.Query
 ```
 
 ### Usage
@@ -91,26 +93,21 @@ public interface IPerson
 }
 ```
 
-2.  Define an imlementation
+2.  Define an implementation
 
 ```csharp
 [Implements<IPerson>]
 internal partial record Person;
 ```
 
-3.  Deserialize data directly as interface
+3.  Deserialize data directly as the interface
 
 ```csharp
-var factory = new InterfaceConverterFactory();
+var factory = new InterfaceConverterFactory(typeof(Person).Assembly);
 var options = new JsonSerializerOptions();
 options.Converters.Add(factory);
 
-var personJson = @"
-    {
-        ""GivenName"": ""Sample"",
-        ""LastName"": ""Person""
-    }
-";
+var personJson = """{"GivenName":"Sample","LastName":"Person"}""";
 var person = JsonSerializer.Deserialize<IPerson>(personJson, options);
 ```
 
@@ -118,32 +115,39 @@ var person = JsonSerializer.Deserialize<IPerson>(personJson, options);
 
 ## Api
 
-The Api part of the Rappd Framework is a fast and simple feature used to implement rest apis.
+The Api part of the Rappd Framework provides endpoint mapping, API manifests, authorization helpers, and refreshable in-memory caching.
 
 ### Installation
 
-Add the respective package to your project:
-
 ```bash
 PM> Install-Package Rappd.Api
+PM> Install-Package Rappd.Api.Manifest
+PM> Install-Package Rappd.Api.Authorization
+PM> Install-Package Rappd.Api.Cache
 ```
-
-### Usage
 
 #### For the full documentation of this feature look at the docs: [Docs: Api](/docs/Api.md)
 
 ## Blazor
 
-The Blazor part of the Rappd Framework.
+The Blazor packages provide reusable functionality for Blazor applications. Cookie support is the first implemented feature, with browser-side and ASP.NET Core implementations.
 
 ### Installation
 
-Add the respective package to your project:
+For the currently available cookie services, use the browser-side implementation:
 
 ```bash
-PM> Install-Package Rappd.Blazor
+PM> Install-Package Rappd.Blazor.Cookies
 ```
 
-### Usage
+Use the server-side implementation when running in an ASP.NET Core request:
+
+```bash
+PM> Install-Package Rappd.Blazor.Cookies.Server
+```
 
 #### For the full documentation of this feature look at the docs: [Docs: Blazor](/docs/Blazor.md)
+
+## Visual Studio
+
+This repository uses the newer `.slnx` solution format. For Visual Studio and migration details, see [Docs: Visual Studio](/docs/VisualStudio.md).

@@ -13,7 +13,7 @@
 		<Authors>ZeiTee</Authors>
 		<Company>Stecx</Company>
 		<Product>Rappd</Product>
-		<Description>The Data part of the Rappd Framework helps with the implementation and handling of data classes.</Description>
+		<Description>Provides SQL expression translation for Rappd.Data.Query filters.</Description>
 		<PackageReadmeFile>Data.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageTags>rappd;data</PackageTags>
