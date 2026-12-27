@@ -1,14 +1,23 @@
 ﻿using Rappd.Api.Manifest;
+using Rappd.Api.Sample.Abstractions;
 using System.Runtime.InteropServices;
 
 namespace Rappd.Api.Sample;
 
-public sealed class Manifest : ApiManifest<Manifest.ManifestScopes, Manifest.ManifestEndpoints>
+public sealed class Manifest : ApiManifest<Manifest.ManifestProperties, Manifest.ManifestScopes, Manifest.ManifestEndpoints>
 {
-    public sealed class ManifestScopes : ApiScopes<ManifestScopes>
+    public sealed class ManifestProperties : ApiProperties<ManifestProperties>
     {
-        public ApiScope Read { get; } = Create(nameof(Read), "sample:read");
-        public ApiScope Write { get; } = Create(nameof(Write), "sample:write");
+        public string Name { get; } = Set(nameof(Name), "Rappd.Api.Sample");
+        public string Version { get; } = Set(nameof(Version), "1.0.0");
+    }
+
+    public sealed class ManifestScopes : ApiScopes<ManifestScopes, (string Auth, string[] AllowedTypes)>
+    {
+        public ApiScope<IRequest> Read { get; } = Create<IRequest>(nameof(Read), "sample:read", (r, t) => t.AllowedTypes.Contains(r.Type));
+        public ApiScope<IRequest> ReadAll { get; } = Create<IRequest>(nameof(ReadAll), "sample:read:all");
+        public ApiScope<IRequest> Write { get; } = Create<IRequest>(nameof(Write), "sample:write", (r, t) => t.AllowedTypes.Contains(r.Type));
+        public ApiScope<IRequest> WriteAll { get; } = Create<IRequest>(nameof(WriteAll), "sample:write:all");
     }
 
     public sealed class ManifestEndpoints : ApiEndpoints<ManifestEndpoints>

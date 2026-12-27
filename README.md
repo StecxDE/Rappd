@@ -15,6 +15,7 @@
 -   [CQRS](#cqrs---command-and-query-responsibility-segregation)
 -   [Data](#data)
 -   [Api](#api)
+-   [Blazor](#blazor)
 
 ## CQRS - Command and Query Responsibility Segregation
 
@@ -130,3 +131,19 @@ PM> Install-Package Rappd.Api
 ### Usage
 
 #### For the full documentation of this feature look at the docs: [Docs: Api](/docs/Api.md)
+
+## Blazor
+
+The Blazor part of the Rappd Framework.
+
+### Installation
+
+Add the respective package to your project:
+
+```bash
+PM> Install-Package Rappd.Blazor
+```
+
+### Usage
+
+#### For the full documentation of this feature look at the docs: [Docs: Blazor](/docs/Blazor.md)
