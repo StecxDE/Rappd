@@ -56,7 +56,7 @@ await new LightApi<Manifest>(
             if(request is null)
                 return Results.BadRequest();
 
-            if (!authorizer.IsAllowed(request))
+            if (!authorizer.Authorize(request))
                 return Results.Forbid();
             else
                 return Results.Ok(request);
