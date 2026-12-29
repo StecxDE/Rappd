@@ -90,9 +90,18 @@ For resource-level authorization, define an `ApiScope<TResource>` with an `IsAll
     .RequireApiScope(Manifest.Scopes.Write, requirement => requirement.Authorize<RequestResourceProvider>());
 ```
 
-The provider implements `IAuthorizationResourceProvider<TResource>` and supplies the resource from the current `HttpContext`. The handler puts an authorized value in `HttpContext.Items`, which `AuthorizedResource<TResource>` binds as a minimal API delegate parameter. The resource is read once, so the endpoint can use the authorized value without binding the request body again.
+The provider implements `IAuthorizationResourceProvider<TResource>` and supplies the resource from the current `HttpContext`. If it needs per-endpoint configuration, implement `IAuthorizationResourceProvider<TResource, TOptions>` and pass options through the overload:
 
-For checks that need to run against a resource created by the endpoint, use `Defer()` and accept `ResourceAuthorizer<TResource>` in the delegate. Call `IsAllowed(resource)` before returning the resource. The validator's satisfying scope is used for the resource check; a matching grant scope without an `IsAllowed` predicate allows the resource check.
+```csharp
+"/items".Post((AuthorizedResource<IRequest> request) => Results.Ok(request.Value))
+    .RequireApiScope(Manifest.Scopes.Write,
+        requirement => requirement.Authorize<RequestResourceProvider, RequestOptions>(options =>
+            options.Name = "request"));
+```
+
+The handler puts an authorized value in `HttpContext.Items`, which `AuthorizedResource<TResource>` binds as a minimal API delegate parameter. The resource is read once, so the endpoint can use the authorized value without binding the request body again.
+
+For checks that need to run against a resource created by the endpoint, use `Defer()` and accept `ResourceAuthorizer<TResource>` in the delegate. Call `Authorize(resource)` before returning the resource. Its `IsAllowed` property exposes the same check as an `Expression<Func<TResource, bool>>` with the subject already bound, so it can be composed into a database query or provider filter. The validator's satisfying scope is used for the resource check; a matching grant scope without an `IsAllowed` predicate allows the resource check.
 
 A custom validator can recognize a broader scope such as `example:read:all` for `example:read`. The validator must return the actual held scope that satisfies the requirement; that scope's predicate determines resource authorization.
 

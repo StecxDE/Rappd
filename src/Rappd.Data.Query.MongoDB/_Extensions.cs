@@ -33,8 +33,8 @@ public static class _Extensions
     }
 
     extension<TQueryable, TFilters, TType>(IQueryable<TQueryable, TFilters>.PropertyFilters.Filter<TType> filter)
-    where TQueryable : IQueryable<TQueryable, TFilters>
-    where TFilters : IQueryable<TQueryable, TFilters>.PropertyFilters, new()
+        where TQueryable : IQueryable<TQueryable, TFilters>
+        where TFilters : IQueryable<TQueryable, TFilters>.PropertyFilters, new()
     {
         public FilterDefinition<TQueryable>? ToFilterDefinition()
             => filter.Expression?.ToFilterDefinition(filter);

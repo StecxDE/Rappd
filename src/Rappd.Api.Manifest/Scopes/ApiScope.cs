@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Linq.Expressions;
 using System.Runtime.InteropServices.JavaScript;
 using System.Security.Cryptography.X509Certificates;
 
@@ -20,7 +21,7 @@ public class ApiScope(string name, string value)
         => Value;
 }
 
-public class ApiScope<TResource>(string name, string value, Authorize<TResource>? isAllowed = null) : ApiScope(name, value)
+public class ApiScope<TResource>(string name, string value, Expression<Authorize<TResource>>? isAllowed = null) : ApiScope(name, value)
 {
-    public Authorize<TResource>? IsAllowed { get; } = isAllowed;
+    public Expression<Authorize<TResource>>? IsAllowed { get; } = isAllowed;
 }
