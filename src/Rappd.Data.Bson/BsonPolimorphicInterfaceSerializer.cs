@@ -38,7 +38,12 @@ internal class BsonPolimorphicInterfaceSerializer<TBase> : IBsonSerializer<TBase
         BsonSerializationArgs args,
         TBase? value)
     {
-        if (typeof(TBase).GetProperty(DiscriminatorProperty.name)?.GetValue(value) is object discriminatorValue && KnownTypesRegistry.Instance.TryGetSubType(typeof(TBase), discriminatorValue, out var subType))
+        var discriminatorProperty = typeof(TBase).GetProperty(DiscriminatorProperty.name, BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy)
+            ?? typeof(TBase).GetInterfaces()
+                .Select(i => i.GetProperty(DiscriminatorProperty.name, BindingFlags.Public | BindingFlags.Instance))
+                .FirstOrDefault(p => p is not null);
+
+        if (discriminatorProperty?.GetValue(value) is object discriminatorValue && KnownTypesRegistry.Instance.TryGetSubType(typeof(TBase), discriminatorValue, out var subType))
         {
             BsonDocument document = value.ToBsonDocument(subType);
             document.Add(new BsonElement(DiscriminatorProperty.name, BsonValue.Create(discriminatorValue)));
@@ -76,7 +81,7 @@ internal class BsonPolimorphicInterfaceSerializer<TBase> : IBsonSerializer<TBase
 
         if (property is not null)
         {
-            var classMap = new BsonClassMap(ValueType);
+            var classMap = new BsonClassMap(property.DeclaringType);
             classMap.AutoMap();
             var memberMap = MapMember(classMap, property);
             classMap.Freeze();

@@ -240,16 +240,11 @@ namespace Rappd.Data
 
             public override void Write(Utf8JsonWriter writer, TBaseType value, JsonSerializerOptions options)
             {
-                PropertyInfo? FindProperty(Type type, string name)
-                    => type.GetProperty(DiscriminatorProperty.name);
-                var discriminatorProperty = FindProperty(typeof(TBaseType), DiscriminatorProperty.name);
-                if (discriminatorProperty is null)
-                    foreach (var interfaceType in typeof(TBaseType).GetInterfaces())
-                    {
-                        discriminatorProperty = FindProperty(interfaceType, DiscriminatorProperty.name);
-                        if (discriminatorProperty is not null)
-                            break;
-                    }
+
+                var discriminatorProperty = typeof(TBaseType).GetProperty(DiscriminatorProperty.name, BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy)
+                    ?? typeof(TBaseType).GetInterfaces()
+                        .Select(i => i.GetProperty(DiscriminatorProperty.name, BindingFlags.Public | BindingFlags.Instance))
+                        .FirstOrDefault(p => p is not null);
 
                 if (discriminatorProperty?.GetValue(value) is object discriminatorValue && KnownTypesRegistry.Instance.TryGetSubType(typeof(TBaseType), discriminatorValue, out var subType))
                 {
