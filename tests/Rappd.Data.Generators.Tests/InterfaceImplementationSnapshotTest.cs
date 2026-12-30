@@ -179,10 +179,15 @@ namespace Rappd.Data.Generators.Tests
                 
                 [assembly: ImplementsFrom<ITestBaseInterface>]
                 
-                [BaseInterface(nameof(Type))]
-                public interface ITestBaseInterface
+                public interface ITestBaseInterfaceReference
                 {
                     string Type { get; }
+                }
+
+                [BaseInterface(nameof(Type))]
+                public interface ITestBaseInterface : ITestBaseInterfaceReference
+                {
+
                 }
 
                 [SubInterface<ITestBaseInterface>(""sub1"")]

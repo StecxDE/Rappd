@@ -9,6 +9,7 @@ using System.Text.Json;
 
 [assembly: Implements<IPerson>]
 [assembly: Implements<ISub>]
+[assembly: Implements<ISubZ>]
 
 var factory = new InterfaceConverterFactory();
 var options = new JsonSerializerOptions(JsonSerializerOptions.Web);
@@ -16,7 +17,8 @@ options.Converters.Add(factory);
 
 IBase sub = Implementations.CreateISub(
     "123",
-    "subbb"
+    "subbb",
+    1
 );
 var subJson = JsonSerializer.Serialize(sub, options);
 Console.WriteLine(subJson);

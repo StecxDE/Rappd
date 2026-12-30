@@ -33,6 +33,18 @@ namespace Rappd.Data.Generators.Utils
                 return SymbolEqualityComparer.Default.Equals(symbol1, symbol2);
         }
 
+        private static void ForEachMember(ITypeSymbol typeSymbol, Action<ISymbol> action)
+        {
+            static void ForEachMember(ITypeSymbol interfaceSymbol, Action<ISymbol> action)
+            {
+                foreach (var member in interfaceSymbol.GetMembers())
+                    action(member);
+            }
+            ForEachMember(typeSymbol, action);
+            foreach (var allInterface in typeSymbol.AllInterfaces)
+                ForEachMember(allInterface, action);
+        }
+
         private static MemberToGenerate[]? GetMembersToGenerate(ITypeSymbol? candidateSymbol, INamedTypeSymbol? typeSymbol)
         {
             if (candidateSymbol is null || candidateSymbol.TypeKind != TypeKind.Interface || GetAttribute<DoNotImplementAttribute>(candidateSymbol) is not null || GetAttribute<BaseInterfaceAttribute>(candidateSymbol) is not null)
@@ -50,28 +62,24 @@ namespace Rappd.Data.Generators.Utils
                 );
             }
 
-            void AddMembers(ITypeSymbol interfaceSymbol)
+            ForEachMember(candidateSymbol, member =>
             {
-                foreach (var member in interfaceSymbol.GetMembers())
-                    if (!members.Any(m => IsConflictingMember(m.Symbol, member)) && !alreadyImplementedMembers.Any(m => IsConflictingMember(m, member)) && !(member is IMethodSymbol { MethodKind: MethodKind.PropertyGet or MethodKind.PropertySet }))
+                if (!members.Any(m => IsConflictingMember(m.Symbol, member)) && !alreadyImplementedMembers.Any(m => IsConflictingMember(m, member)) && !(member is IMethodSymbol { MethodKind: MethodKind.PropertyGet or MethodKind.PropertySet }))
+                {
+                    if (candidateSymbol.FindImplementationForInterfaceMember(member) is null && (typeSymbol?.FindImplementationForInterfaceMember(member)) is null && member.IsAbstract)
                     {
-                        if (candidateSymbol.FindImplementationForInterfaceMember(member) is null && (typeSymbol?.FindImplementationForInterfaceMember(member)) is null && member.IsAbstract)
+                        if (member is IPropertySymbol property)
                         {
-                            if (member is IPropertySymbol property)
-                            {
-                                var defaultValue = GetAttribute<DefaultValueAttribute>(property)?.ConstructorArguments[0].Value;
-                                members.Add(new PropertyToGenerate(property, discriminator?.name == property.Name ? discriminator?.value : defaultValue));
-                            }
-                            else if (member is IMethodSymbol method)
-                                members.Add(new MethodToGenerate(method));
+                            var defaultValue = GetAttribute<DefaultValueAttribute>(property)?.ConstructorArguments[0].Value;
+                            members.Add(new PropertyToGenerate(property, discriminator?.name == property.Name ? discriminator?.value : defaultValue));
                         }
-                        else
-                            alreadyImplementedMembers.Add(member);
+                        else if (member is IMethodSymbol method)
+                            members.Add(new MethodToGenerate(method));
                     }
-            }
-            AddMembers(candidateSymbol);
-            foreach (var allInterface in candidateSymbol.AllInterfaces)
-                AddMembers(allInterface);
+                    else
+                        alreadyImplementedMembers.Add(member);
+                }
+            });
 
             return [.. members];
         }
@@ -164,7 +172,12 @@ namespace Rappd.Data.Generators.Utils
             }
 
             var discriminatorPropertyName = attribute.ConstructorArguments[0].Value?.ToString() ?? "";
-            var discriminatorPropertySymbol = interfaceTypeSymbol.GetMembers().FirstOrDefault(m => m is IPropertySymbol propertySymbol && propertySymbol.Name == discriminatorPropertyName) as IPropertySymbol;
+            IPropertySymbol? discriminatorPropertySymbol = null;
+            ForEachMember(interfaceTypeSymbol, m =>
+            {
+                if (m is IPropertySymbol propertySymbol && propertySymbol.Name == discriminatorPropertyName)
+                    discriminatorPropertySymbol = propertySymbol;
+            });
 
             if (discriminatorPropertySymbol is not null)
                 return new BaseInterfaceToRegister(interfaceTypeSymbol, discriminatorPropertySymbol);
