@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
+#pragma warning disable IDE1006 // Naming Styles
+
 namespace Rappd.Blazor.Cookies.Server;
 
 public static partial class _Extensions

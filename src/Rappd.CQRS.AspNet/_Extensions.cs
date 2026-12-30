@@ -2,6 +2,9 @@
 using Rappd.CQRS;
 using System.Reflection;
 
+#pragma warning disable IDE0130 // Namespace does not match folder structure
+#pragma warning disable IDE1006 // Naming Styles
+
 namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
@@ -15,7 +18,7 @@ public static class _Extensions
     /// <param name="app">The <see cref="IApplicationBuilder"/>.</param>
     /// <returns>The <see cref="IApplicationBuilder"/>.</returns>
     public static IApplicationBuilder ConfigureCqrs(this IApplicationBuilder app)
-        => app.ConfigureCqrs(Array.Empty<Assembly>());
+        => app.ConfigureCqrs([]);
     /// <summary>
     /// Configures CQRS for the given application.
     /// </summary>
@@ -23,7 +26,7 @@ public static class _Extensions
     /// <param name="type">A type contained in the assembly containing the handlers.</param>
     /// <returns>The <see cref="IApplicationBuilder"/>.</returns>
     public static IApplicationBuilder ConfigureCqrs(this IApplicationBuilder app, Type type)
-        => app.ConfigureCqrs(new[] { type.Assembly });
+        => app.ConfigureCqrs([type.Assembly]);
     /// <summary>
     /// Configures CQRS for the given application.
     /// </summary>
@@ -47,5 +50,3 @@ public static class _Extensions
         });
     }
 }
-
-public partial class Program { }

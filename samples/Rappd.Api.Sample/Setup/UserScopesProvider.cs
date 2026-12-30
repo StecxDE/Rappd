@@ -6,7 +6,7 @@ namespace Rappd.Api.Sample.Setup;
 
 public class UserScopesProvider : IApiScopesProvider
 {
-    public Task<ApiScope[]> GetHeldScopesAsnyc(IServiceProvider serviceProvider, ClaimsPrincipal user)
+    public Task<ApiScope[]> GetHeldScopesAsnyc(HttpContext context, ClaimsPrincipal user)
     {
         var scopes = new List<ApiScope>();
         foreach (var claim in user.FindAll("Scope"))

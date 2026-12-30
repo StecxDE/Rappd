@@ -125,6 +125,21 @@ var cache = new RefreshingValue<IWeatherData>(
 var weather = await cache.GetAsync(cancellation: cancellationToken);
 ```
 
+For key-based caching through dependency injection, register `IRefreshingCache` with `services.AddRefreshingCache()` and inject it where needed:
+
+```csharp
+services.AddRefreshingCache();
+
+var cache = serviceProvider.GetRequiredService<IRefreshingCache>();
+var weather = await cache.GetAsync(
+    "weather",
+    RefreshPolicy.StaleWhileRevalidate(TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(15)),
+    LoadWeatherAsync,
+    cancellationToken);
+```
+
+Each key is associated with one value type; using the same key with a different type throws. Each `GetAsync` call supplies the current policy and factory. A changed policy replaces the previous policy for that key and is applied to the cached value based on its original load time. Use `TryGetValue` to read the current value without triggering a refresh, or `Remove` to evict a key.
+
 `RefreshPolicy.Blocking` waits for a refreshed value after its TTL. `StaleWhileRevalidate` returns the prior value after the soft TTL and blocks for a refresh after the hard TTL. Both policies support optional TTL jitter. Dispose the cache when its owning service is disposed.
 
 Use `RefreshingDictionary<TKey, TValue>` when each key needs its own independent refresh policy and single-flight loading.
