@@ -143,10 +143,10 @@ namespace Rappd.Data
                                 if (implementationProperty is not null)
                                     properties.Add((implementationProperty, interfaceProperty));
                             }
-                            foreach (var @interface in type.GetInterfaces())
-                                AddProperties(@interface);
                         }
                         AddProperties(typeof(TInterface));
+                        foreach (var @interface in typeof(TInterface).GetInterfaces())
+                            AddProperties(@interface);
 
                         foreach (var (implementation, _) in properties)
                         {
@@ -191,13 +191,13 @@ namespace Rappd.Data
                         foreach (var interfaceProperty in interfaceProperties)
                         {
                             var implementationProperty = implementationProperties.FirstOrDefault(p => p.Name == interfaceProperty.Name);
-                            if(implementationProperty is not null)
+                            if (implementationProperty is not null)
                                 properties.Add((implementationProperty, interfaceProperty));
                         }
-                        foreach (var @interface in type.GetInterfaces())
-                            AddProperties(@interface);
                     }
                     AddProperties(typeof(TInterface));
+                    foreach (var @interface in typeof(TInterface).GetInterfaces())
+                        AddProperties(@interface);
 
                     foreach (var (implementation, @interface) in properties)
                     {
@@ -240,7 +240,18 @@ namespace Rappd.Data
 
             public override void Write(Utf8JsonWriter writer, TBaseType value, JsonSerializerOptions options)
             {
-                if (typeof(TBaseType).GetProperty(DiscriminatorProperty.name)?.GetValue(value) is object discriminatorValue && KnownTypesRegistry.Instance.TryGetSubType(typeof(TBaseType), discriminatorValue, out var subType))
+                PropertyInfo? FindProperty(Type type, string name)
+                    => type.GetProperty(DiscriminatorProperty.name);
+                var discriminatorProperty = FindProperty(typeof(TBaseType), DiscriminatorProperty.name);
+                if (discriminatorProperty is null)
+                    foreach (var interfaceType in typeof(TBaseType).GetInterfaces())
+                    {
+                        discriminatorProperty = FindProperty(interfaceType, DiscriminatorProperty.name);
+                        if (discriminatorProperty is not null)
+                            break;
+                    }
+
+                if (discriminatorProperty?.GetValue(value) is object discriminatorValue && KnownTypesRegistry.Instance.TryGetSubType(typeof(TBaseType), discriminatorValue, out var subType))
                 {
                     var document = JsonSerializer.SerializeToNode(value, subType, options);
                     document?.AsObject().Add(options.PropertyNamingPolicy?.ConvertName(DiscriminatorProperty.name) ?? DiscriminatorProperty.name, JsonSerializer.SerializeToNode(discriminatorValue, DiscriminatorProperty.type));

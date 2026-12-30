@@ -4,10 +4,14 @@ using System.Text;
 
 namespace Rappd.Data.Sample.Abstractions
 {
-    [BaseInterface(nameof(Type))]
-    internal interface IBase
+    internal interface IBaseReference
     {
         public string Type { get; }
+        public int Test { get; }
+    }
+    [BaseInterface(nameof(Type))]
+    internal interface IBase : IBaseReference
+    {
         public string Id { get; }
     }
     [SubInterface<IBase>(TYPE)]
@@ -16,5 +20,12 @@ namespace Rappd.Data.Sample.Abstractions
         public const string TYPE = "sub";
 
         public string Name { get; init; }
+    }
+    [SubInterface<IBase>(TYPE)]
+    internal interface ISubZ : IBase
+    {
+        public const string TYPE = "sub2";
+
+        public string NameZ { get; init; }
     }
 }
