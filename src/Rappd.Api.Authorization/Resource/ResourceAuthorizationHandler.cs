@@ -50,10 +50,9 @@ public class ResourceAuthorizationHandler<TResource, TSubject>(IApiScopesProvide
             {
                 var resource = requirement.ResourceProvider is not null
                     ? await (requirement.GetResourceAsync?.Invoke(
-                        httpContext.RequestServices.GetService(requirement.ResourceProvider) ??
-                        ActivatorUtilities.CreateInstance(httpContext.RequestServices, requirement.ResourceProvider),
-                        httpContext)
-                        ?? throw new InvalidOperationException("Resource provider configuration is invalid."))
+                        httpContext.RequestServices.GetService(requirement.ResourceProvider) ?? ActivatorUtilities.CreateInstance(httpContext.RequestServices, requirement.ResourceProvider),
+                        httpContext
+                    ) ?? throw new InvalidOperationException("Resource provider configuration is invalid."))
                     : default;
 
                 if(resource is not null)
