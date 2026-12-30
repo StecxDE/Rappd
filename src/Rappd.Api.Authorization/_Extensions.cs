@@ -46,7 +46,7 @@ public static partial class _Extensions
         var requirement = new ResourceAuthorizationRequirement<TResource>(scope);
         if(configure is not null)
             requirement = configure(requirement);
-        else if (scope.IsAllowed is null)
+        else if (scope.IsAllowed is not null)
             throw new InvalidOperationException($"You need to specify a configuration for the scope {scope}");
         else if(!requirement.IsDeferred && requirement.ResourceProvider is null)
             throw new InvalidOperationException($"You need to specify an authorization or defer the authorization for the scope {scope}");
