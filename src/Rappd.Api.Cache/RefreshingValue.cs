@@ -12,6 +12,7 @@ public sealed class RefreshingValue<T>(RefreshPolicy policy, Func<Task<T>>? fact
 {
     private sealed record Entry(T Value, long LoadedAt, TimeSpan RefreshAfter);
 
+    private RefreshPolicy _policy = policy;
     private readonly Func<Task<T>>? _factory = factory;
     private readonly TimeProvider _time = time ?? TimeProvider.System;
     private readonly Lock _gate = new();
@@ -47,6 +48,25 @@ public sealed class RefreshingValue<T>(RefreshPolicy policy, Func<Task<T>>? fact
     }
 
     /// <summary>
+    /// Replaces the refresh policy used for the current and future values.
+    /// The current value keeps its original load time and is evaluated against the new policy.
+    /// </summary>
+    public void SetPolicy(RefreshPolicy policy)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        lock (_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (Equals(_policy, policy))
+                return;
+
+            Volatile.Write(ref _policy, policy);
+            if (_entry is { } entry)
+                Volatile.Write(ref _entry, entry with { RefreshAfter = policy.NextRefreshAfter() });
+        }
+    }
+
+    /// <summary>
     /// Returns a value that satisfies the policy, refreshing it if required.
     /// Cancelling <paramref name="cancellation"/> only stops waiting, the shared refresh keeps running.
     /// </summary>
@@ -54,6 +74,7 @@ public sealed class RefreshingValue<T>(RefreshPolicy policy, Func<Task<T>>? fact
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
 
+        var policy = Volatile.Read(ref _policy);
         var entry = Volatile.Read(ref _entry);
         if (entry is not null)
         {
@@ -120,17 +141,19 @@ public sealed class RefreshingValue<T>(RefreshPolicy policy, Func<Task<T>>? fact
         {
             var f = (factory ?? _factory) ?? throw new ArgumentNullException(nameof(factory));
             var value = await f().ConfigureAwait(false);
-            var entry = new Entry(value, _time.GetTimestamp(), policy.NextRefreshAfter());
 
+            Entry entry;
             lock (_gate)
             {
                 if (_disposed)
                 {
                     rejected = value;
                     isRejected = true;
+                    entry = new Entry(value, _time.GetTimestamp(), TimeSpan.Zero);
                 }
                 else
                 {
+                    entry = new Entry(value, _time.GetTimestamp(), _policy.NextRefreshAfter());
                     evicted = _entry;
                     Volatile.Write(ref _entry, entry);
                 }

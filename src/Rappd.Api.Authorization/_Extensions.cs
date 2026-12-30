@@ -4,6 +4,9 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Rappd.Api.Authorization;
 using Rappd.Api.Manifest;
 
+#pragma warning disable IDE0130 // Namespace does not match folder structure
+#pragma warning disable IDE1006 // Naming Styles
+
 namespace Microsoft.Extensions.DependencyInjection;
 
 public static partial class _Extensions

@@ -20,7 +20,7 @@ public class ApiScopeAuthorizationHandler(IApiScopesProvider scopesProvider, IAp
         {
             var httpContext = context.Resource as HttpContext
                 ?? throw new InvalidOperationException("HttpContext not available");
-            var heldScopes = await scopesProvider.GetHeldScopesAsnyc(httpContext.RequestServices, context.User);
+            var heldScopes = await scopesProvider.GetHeldScopesAsnyc(httpContext, context.User);
             if (await validator.GetStatisfyingScopeAsync(requirement.Scope, heldScopes) is not null)
                 context.Succeed(requirement);
         }

@@ -45,11 +45,12 @@ public class ResourceAuthorizationHandler<TResource, TSubject>(IApiScopesProvide
             var httpContext = context.Resource as HttpContext
                 ?? throw new InvalidOperationException("HttpContext not available");
 
-            var heldScopes = await scopesProvider.GetHeldScopesAsnyc(httpContext.RequestServices, context.User);
+            var heldScopes = await scopesProvider.GetHeldScopesAsnyc(httpContext, context.User);
             if (await validator.GetStatisfyingScopeAsync(requirement.Scope, heldScopes) is { } satisfyingScope)
             {
                 var resource = requirement.ResourceProvider is not null
                     ? await (requirement.GetResourceAsync?.Invoke(
+                        httpContext.RequestServices.GetService(requirement.ResourceProvider) ??
                         ActivatorUtilities.CreateInstance(httpContext.RequestServices, requirement.ResourceProvider),
                         httpContext)
                         ?? throw new InvalidOperationException("Resource provider configuration is invalid."))
@@ -58,7 +59,7 @@ public class ResourceAuthorizationHandler<TResource, TSubject>(IApiScopesProvide
                 if(resource is not null)
                     httpContext.Items[AuthorizedResource<TResource>.ItemKey] = new AuthorizedResource<TResource>(resource);
 
-                var subject = await subjectProvider.GetSubjectAsync(httpContext.RequestServices, context.User);
+                var subject = await subjectProvider.GetSubjectAsync(httpContext, context.User);
 
                 var authorizer = new ResourceAuthorizer<TResource>((satisfyingScope as ApiScope<TResource>)?.IsAllowed, subject);
                 httpContext.Items[ResourceAuthorizer<TResource>.ItemKey] = authorizer;

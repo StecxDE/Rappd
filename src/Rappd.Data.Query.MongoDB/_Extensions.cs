@@ -5,6 +5,9 @@ using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using System.Linq.Expressions;
 
+#pragma warning disable IDE0130 // Namespace does not match folder structure
+#pragma warning disable IDE1006 // Naming Styles
+
 namespace Rappd.Data.Query;
 
 public static class _Extensions

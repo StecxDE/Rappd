@@ -7,10 +7,9 @@ namespace Rappd.Api.Sample.Setup;
 
 public class SubjectProvider : IAuthorizationSubjectProvider<(string auth, string[] allowedTypes)>
 {
-    public async Task<(string auth, string[] allowedTypes)> GetSubjectAsync(IServiceProvider serviceProvider, ClaimsPrincipal user)
+    public async Task<(string auth, string[] allowedTypes)> GetSubjectAsync(HttpContext context, ClaimsPrincipal user)
     {
-        var authClaim = user.FindFirstValue("Auth");
-        if (authClaim is null) throw new InvalidOperationException("Authentication claim is missing");
+        var authClaim = user.FindFirstValue("Auth") ?? throw new InvalidOperationException("Authentication claim is missing");
         var response = await Requests.GetAllowedTypesQuery.SendAsync(authClaim);
         if (!response.IsSuccess) throw new InvalidOperationException("Failed to retrieve allowed types");
         return (authClaim, response.Result);

@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
+#pragma warning disable IDE1006 // Naming Styles
+
 namespace Rappd.Blazor.Cookies;
 
 public static partial class _Extensions
